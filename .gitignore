@@ -1,0 +1,11 @@
+# Private to each user
+online-key.txt
+cube-memory.json
+*log*.txt
+Default/
+# Downloaded by setup
+engine/
+model/
+voicebox/
+app/pair.txt
+node_modules/

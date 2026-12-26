@@ -1,0 +1,104 @@
+CUBE - offline robot assistant
+
+1. Double-click "2 START CUBE". It downloads anything missing by itself.
+   ("1 SETUP" does only the download part.)
+2. Just talk. CUBE gives its own window microphone access, in its own Edge profile only.
+3. Close the CUBE window, wait for the black window to close, then eject.
+
+Say "Cube" to wake it, "stop" to interrupt, "go to sleep" to end.
+Each computer keeps a small folder, AppData\Local\CUBE, that remembers the
+microphone answer. Delete it on computers that are not yours.
+
+Do not pull the pendrive out while CUBE is open.
+Change the name, your name and starting levels in ui\settings.json.
+Settings are spoken: "set your humor to 60 percent", "be more honest",
+"make your answers more detailed", "what are your settings". CUBE remembers them.
+The window shows no chat. To type instead of talking, just start typing (Esc hides it).
+Apps: "open ..." and "close ..." work with any installed app, plus "switch to",
+"minimize", "maximize", "show desktop", "what apps are open", "close everything",
+"take a screenshot", "lock my laptop", "open my downloads folder".
+Music: "play Believer on Spotify", "play lofi on YouTube", "play some music", "pause",
+"resume", "next song", "what song is this", "volume up", "mute".
+Without the Spotify app, CUBE uses open.spotify.com in your browser. Sign in there once.
+While music or a video plays, just talk. CUBE subtracts what the laptop is playing from
+the microphone, hears your voice, pauses the music, answers and plays on.
+"Hey Cube" and Ctrl+Alt+C also work.
+Waking up: he builds himself while he loads. Ask "Hey Cube, you up?" at any time, also while he is
+still loading. He finds your song in Spotify while he loads, and the song itself puts him together.
+Say "stop" to end the scene. "Set the welcome song volume to 20", "Change the welcome song to Thunderstruck", "no welcome song",
+"play the intro". Any other command works too and skips the scene; so does any key.
+Unplugging: "eject yourself" closes him and ejects the pendrive safely. Wait for the message.
+Fast start: run "4 FASTER START" once on your own computer. It keeps a copy of the big files on
+the computer's disk, so he starts in seconds. The pendrive is still needed. Type OFF to undo it.
+Auto start: run "3 AUTO START" once on your own computer. Then he greets you and starts when
+you plug this pendrive in. Run it again and type OFF to stop it. "Turn off auto start" works too.
+Volume: "volume 40", "a bit louder", "turn it down", "increase the volume by 20", "full volume",
+"mute", "unmute", "what is the volume".
+Screen recording: "record the screen" takes the picture and the computer's sound. "Record the
+screen with my voice" adds the microphone. "Without sound" is silent. "Stop recording" saves it.
+Moving: "shift to the left", "shift to the center", "move to the top right corner",
+"shift to the bottom", "move a little up".
+Hearing: if a short sentence sounds like a command, he takes the command ("high numbers" is
+"hide numbers"). When he misses one, say it again: he learns how you say it.
+Memory: "remember that my servo is on pin 9", "what do you remember", "forget about my servo".
+Your code: "what does this code do", "fix this error", "fix the code" (Arduino or VS Code).
+Online brain, optional: "go online". It needs a free key from console.groq.com, pasted into
+online-key.txt. Then your questions, what he remembers, and text or code he works on go to
+that service. "Go offline" keeps everything on this computer. Never share online-key.txt.
+Look: "light mode", "dark mode", "automatic mode".
+Code: "write a code for a servo motor", "write code for an ultrasonic sensor on Arduino". It
+goes into a new sketch in the Arduino app, never over your own work. "Verify", "upload",
+"new sketch", "serial monitor", "put it in VS Code". 19 common sketches are ready made and
+come at once; everything else the brain writes, so press verify first.
+Music or video playing: he ignores everything until you say "Hey Cube". Then it pauses, he
+listens, and it goes on after his answer. "Hey Cube, pause" keeps it off. Ctrl+Alt+C works too.
+The log (voice-log.txt) stays on this drive. It now holds the words he heard and said.
+Writing: "write an email for sick leave for two days", "write a WhatsApp message saying
+I will be late", "type a message about my project", "reply to this message", then
+"make it shorter", "make it more formal", "read it", "send it" (CUBE asks before sending).
+Window: when CUBE opens something, only the cube stays, floating on the desktop.
+Click him to talk, double-click for full size, drag him anywhere. Or say "come back",
+"minimize yourself", "sound effects off".
+Design: "make a plate 100 by 60 by 10 with four 6 mm holes", "make a gear with 24 teeth
+and module 2", then "make it 20 mm longer", "round the edges by 3", "make it steel",
+"how much does it weigh", "top view", "rotate it", "undo", "save it as motor plate",
+"open it in Fusion", "close the model". Drag to turn, scroll to zoom.
+Add to a part: "add a cylinder 20 diameter 30 high on top", "cut a slot 30 by 8",
+"add four legs 8 diameter 40 long", "hollow it out".
+Saved parts are STEP, STL and OpenSCAD files in the models folder.
+"Make a gear with 30 teeth in Fusion" builds it in Autodesk Fusion with sketches and named
+sizes, and later changes follow. This puts a small add-in called CUBE in Fusion's add-ins
+folder on that computer. Remove it from Fusion's Scripts and Add-Ins.
+"Open it in OpenSCAD" also works. Other CAD programs open the STEP file.
+Other apps: "type hello", "press enter", "save the file", "undo", "copy that", "paste",
+"new tab", "close the tab", "scroll down", "refresh", "press control shift T". These go to the app in front.
+Mouse: "click on Save", "double click", "right click", "move the mouse left", "a little up",
+"move the cursor to the center", "hold the mouse", "let go", "show numbers" then "click 12".
+The numbers come back after each click until you say "hide numbers".
+Before pressing things like Delete, Send, Pay or Shut down, CUBE asks first.
+Screen: "take a screenshot", "record my screen", "record the screen with my voice",
+"stop recording", "open the recording", "what is on my screen", "explain this error".
+Screenshots go to Pictures\Screenshots and recordings to Videos\CUBE on the computer.
+The first recording downloads the recorder once (about 20 MB).
+Laptop: "volume to 40 percent", "brightness to 60", "find the file robot report",
+"restart my laptop". Several steps at once: "open Notepad and type hello".
+CUBE does not type into terminals.
+More: "search for ...", "set a timer for ten minutes", "tell me a joke", "dance",
+"write a snake game", "run it", "show the code", "fix it", "stop", "go to sleep",
+"clear the chat", "what time is it", "close yourself".
+Closing an app is a normal close, so it can still ask you to save.
+CUBE does not run commands written by the AI, or install programs.
+Timers end when CUBE is closed.
+Chats are not saved. voice-log.txt lists the commands CUBE carried
+out, what was heard over music, and requests that were not understood.
+
+A better brain later: put any .gguf model in the model folder, write its exact file name
+in model\brain.txt, and start CUBE again. The rest stays the same.
+
+Voice: Supertonic 3 through sherpa-onnx (Apache-2.0), run by Node.js.
+Hearing: NVIDIA Parakeet TDT 0.6B v2 (CC BY 4.0) through sherpa-onnx, with
+Moonshine tiny (MIT) as a spare and Silero VAD (MIT).
+Screen: three.js (MIT). Design: replicad (MIT) on Open CASCADE (LGPL-2.1).
+Engine: llama.cpp (MIT licence). Brain: MiniCPM5 2B (Apache-2.0)
+or Qwen3.5 2B (Apache-2.0), whichever model\brain.txt names.
+Recorder: FFmpeg 4.1 (GPLv3), run as a separate program.

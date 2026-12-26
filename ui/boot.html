@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CUBE</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#e3ebf0;--soft:#93a6b4;--hair:#26323c;--blue:#6fcbee;--m:clamp(18px,2.4vw,40px);--ui:"Bahnschrift","DIN Alternate","Segoe UI Variable Display","Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#04070a}
+body{color:var(--ink);font:16px/1.45 var(--ui);overflow:hidden;color-scheme:dark;cursor:none;font-variant-numeric:tabular-nums}
+#room{position:fixed;inset:0;background:radial-gradient(ellipse 58% 44% at 50% 47%,#1d2b36,#1d2b3600),linear-gradient(#0a0f14,#111a22 46%,#131d26 57%,#070b0f);opacity:0;transition:opacity 2.4s}
+#bot{position:fixed;inset:0;opacity:0;transition:opacity 1.6s}
+#seed{position:fixed;left:50%;top:41%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#c9f1ff;box-shadow:0 0 22px 7px #4fd2ff,0 0 90px 26px #1689bd;animation:breathe 2.2s ease-in-out infinite;transition:opacity 1.2s,transform 1.2s}
+@keyframes breathe{50%{transform:scale(1.7);opacity:.7}}
+#name{position:fixed;left:0;right:0;bottom:21vh;text-align:center;font-size:clamp(26px,3vw,46px);font-weight:300;letter-spacing:.42em;padding-left:.42em;opacity:0;transition:opacity 1.6s,letter-spacing 3s cubic-bezier(.2,.7,.2,1)}
+#name.on{opacity:1;letter-spacing:.3em;padding-left:.3em}
+#parts{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);width:min(560px,80vw);display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:0;opacity:0;transition:opacity 1s}#parts.on{opacity:1}
+#parts div{padding-top:10px;border-top:1px solid var(--hair);position:relative}#parts div::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--blue);transform:scaleX(var(--p,0));transform-origin:0 0;transition:transform .7s}
+#parts dt{font-size:16px}#parts dd{margin:0;color:var(--soft);font-size:14px}#parts .ok dd{color:var(--blue)}
+#ask{position:fixed;left:0;right:0;bottom:calc(21vh + clamp(26px,3vw,46px)*2.3 + 6px);margin:0;text-align:center;color:var(--blue);font-size:clamp(17px,1.4vw,22px);opacity:0;transition:opacity .9s}#ask.on{opacity:1}
+#skip{position:fixed;right:var(--m);bottom:clamp(12px,3vh,30px);margin:0;color:var(--soft);font-size:14px;opacity:0;transition:opacity 1s}#skip.on{opacity:.8}
+#veil{position:fixed;inset:0;background:#04070a;opacity:0;pointer-events:none;transition:opacity .7s}body.leave #parts,body.leave #name,body.leave #skip,body.leave #ask{opacity:0}
+@media(prefers-reduced-motion:reduce){#seed{animation:none}}
+</style></head><body>
+<div id="room"></div><canvas id="bot" aria-hidden="true"></canvas><div id="seed"></div>
+<p id="ask" role="status">Say “Hey Cube, you up?”</p><p id="name">CUBE</p>
+<dl id="parts" role="status"><div id="p0"><dt>Brain</dt><dd>Waiting</dd></div><div id="p1"><dt>Voice</dt><dd>Waiting</dd></div><div id="p2"><dt>Hearing</dt><dd>Waiting</dd></div></dl>
+<p id="skip">Press any key to skip</p><div id="veil"></div>
+<script src="view.js"></script>
+<script>
+const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search),demo=Q.get('demo'),go=Q.get('go')||'',GO=/^http:\/\/127\.0\.0\.1:478[234]\d\/\?[\w=&%.-]*$/.test(go)?go:'';
+// ---- sound: all made here
+const A=new AudioContext(),out=A.createGain();out.gain.value=.9;const lim=A.createDynamicsCompressor();out.connect(lim);lim.connect(A.destination);A.resume().catch(()=>{});
+const hall=(()=>{const b=A.createBuffer(2,A.sampleRate*2.6|0,A.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/A.sampleRate/.55)}const v=A.createConvolver(),g=A.createGain();v.buffer=b;g.gain.value=.22;v.connect(g);g.connect(out);return v})();
+const tone=(f,f2,d,l,g,k='sine',wet=1)=>{const t=A.currentTime+.01+d,o=A.createOscillator(),v=A.createGain();o.type=k;o.frequency.setValueAtTime(f,t);if(f2!==f)o.frequency.exponentialRampToValueAtTime(f2,t+l);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+Math.min(.25,l*.12));v.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(v);v.connect(out);if(wet)v.connect(hall);o.start(t);o.stop(t+l+.05)};
+const air=(f,f2,d,l,g)=>{const t=A.currentTime+.01+d,b=A.createBuffer(1,A.sampleRate*(l+.1)|0,A.sampleRate),q=b.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1;const o=A.createBufferSource(),h=A.createBiquadFilter(),v=A.createGain();o.buffer=b;h.type='bandpass';h.Q.value=1.4;h.frequency.setValueAtTime(f,t);h.frequency.exponentialRampToValueAtTime(f2,t+l);v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+l*.6);v.gain.linearRampToValueAtTime(.0001,t+l);o.connect(h);h.connect(v);v.connect(out);v.connect(hall);o.start(t);o.stop(t+l+.05)};
+const thud=(k=1)=>{tone(110,38,0,.9,.5*k);tone(55,30,0,1.4,.35*k);air(2600,300,0,.35,.09*k)};
+// a low hum that rises while he comes together
+const hum=(()=>{const g=A.createGain(),f=A.createBiquadFilter(),os=[41.2,41.5,82.6,123.9].map((h,i)=>{const o=A.createOscillator(),v=A.createGain();o.type=i<2?'sawtooth':'triangle';o.frequency.value=h;v.gain.value=[.34,.34,.14,.05][i];o.connect(v);v.connect(f);o.start();return o});f.type='lowpass';f.frequency.value=90;f.Q.value=3;g.gain.value=.0001;f.connect(g);g.connect(out);g.gain.setTargetAtTime(.16,A.currentTime+.3,1.2);return{set:p=>{f.frequency.setTargetAtTime(90+p*p*620,A.currentTime,.5);os.forEach((o,i)=>o.detune.setTargetAtTime(p*500,A.currentTime,.8))},end:()=>g.gain.setTargetAtTime(.0001,A.currentTime,.35)}})();
+let clicks=0;const click=n=>{clicks++;const f=1500+Math.random()*1700,g=Math.min(.05,.014+n*.0022);tone(f,f*.7,0,.05,g,'triangle',clicks%3===0);if(n>5)tone(190,120,0,.07,.05,'sine',0)};
+// ---- the cube
+let view=null,t0=performance.now();try{view=CubeView.start($('bot'),()=>({think:false,talk:false,listen:false,spectrum:null,amp:0,dance:false,trick:'',trickN:0,asleep:false}),()=>skip(),()=>{},click,{boot:true,dim:.75});view.theme(true)}catch(e){console.log('View:',e.message)}
+setTimeout(()=>{$('room').style.opacity=1;$('bot').style.opacity=1;$('parts').classList.add('on')},900);setTimeout(()=>$('name').classList.add('on'),1800);
+// ---- what is really ready. Inside first: brain, then voice, then hearing
+const state=[{n:'Loading',done:'Awake'},{n:'Loading',done:'Ready'},{n:'Loading',done:'Listening'}].map(s=>({...s,ok:false,from:0,at:0})),SHARE=[.5,.2,.3],GUESS=[+localStorage.cubeB||30,+localStorage.cubeV||9,+localStorage.cubeH||20];
+const NOTE=[[196,293.7],[293.7,440],[392,587.3]];let shown=0,left=false,since=0,brainOk=false,seen=false;
+function mark(i,ok,busy){const s=state[i],e=$('p'+i),now=performance.now();if(busy&&!s.from){s.from=now;e.lastElementChild.textContent=s.n}if(ok&&!s.ok){s.ok=true;s.at=now;if(!s.from)s.from=now;e.classList.add('ok');e.lastElementChild.textContent=s.done;const sec=(now-s.from)/1000;try{localStorage[['cubeB','cubeV','cubeH'][i]]=Math.max(1,sec).toFixed(1)}catch{}thud(.8);for(const f of NOTE[i]){tone(f,f,.02,2.2,.09);tone(f*2,f*2,.05,1.4,.035)}if(view)view.pulse(1.1);$('seed').style.opacity=0}
+const p=s.ok?1:s.from?.92*(1-Math.exp(-1.6*(now-s.from)/1000/GUESS[i])):0;e.style.setProperty('--p',p);return p}
+async function look(){let a={};if(demo){const t=(performance.now()-t0)/1000;a={brain:t>+demo*.45,tts:t>+demo*.62,ears:t>+demo,busy:t>+demo*.45?t>+demo*.62?2:1:0}}else try{a=await(await fetch('/bootstate',{cache:'no-store'})).json()}catch{return}
+brainOk=!!a.brain;seen=!!a.seen&&!demo;const par=a.par,ears=a.ears||a.noears,P=[mark(0,a.brain,true),mark(1,a.tts,par||a.brain),mark(2,ears,par||a.tts)];const want=P.reduce((q,p,i)=>q+p*SHARE[i],0);shown=Math.max(shown,want);if(view)view.build(asked?.3:state.every(s=>s.ok)?1:shown*.97);hum.set(shown);if(brainOk&&performance.now()-t0>3000)$('skip').classList.add('on');
+if(state.every(s=>s.ok)&&!since)since=performance.now();if(since&&!left&&(performance.now()-since>450&&(!view||asked||view.made()>.99)||performance.now()-since>2600))finish()}
+function finish(){if(left)return;if(asked&&performance.now()<busyTill)return;left=true;hum.end();shutEar();fetch('/bootdone',{method:'POST'}).catch(()=>{});document.body.classList.add('leave');
+if(asked){if(view)view.light(.6);$('veil').style.opacity=1;leave(700,2);return}if(seen){if(view)view.light(.24);leave(500,1);return}
+thud(1.1);air(300,5200,0,.8,.09);[196,293.7,392,587.3].forEach((f,i)=>tone(f,f,.03+i*.04,2.2,.06));if(view){view.pulse(1.8);setTimeout(()=>view.light(.24),450)}leave(1300,1)}
+// ---- his first hearing: a tiny model that knows one question, ready long before the rest of him
+let asked=false,busyTill=0,mic=null,buf=[],bufN=0,sending=0,lineN=1+Math.random()*3|0,line=null;fetch('/line'+lineN).then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&A.decodeAudioData(b)).then(b=>line=b||null).catch(()=>{});
+async function openEar(){try{const st=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(left||asked){st.getTracks().forEach(t=>t.stop());return}const src=A.createMediaStreamSource(st),n=A.createScriptProcessor(4096,1,1),z=A.createGain();z.gain.value=0;src.connect(n);n.connect(z);z.connect(A.destination);const k=A.sampleRate/16000;let pos=0,sum=0,cnt=0;
+n.onaudioprocess=e=>{const x=e.inputBuffer.getChannelData(0),o=[];for(let i=0;i<x.length;i++){sum+=x[i];cnt++;pos++;if(pos>=k){pos-=k;o.push(sum/cnt);sum=0;cnt=0}}buf.push(o);bufN+=o.length;if(bufN>=1500&&sending<3){const s=new Int16Array(bufN);let at=0;for(const b of buf)for(const v of b)s[at++]=Math.max(-32767,Math.min(32767,v*32767));buf=[];bufN=0;sending++;fetch('/bootear',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:s.buffer}).then(r=>r.json()).then(a=>{if(a.hit)answer()}).catch(()=>{}).finally(()=>sending--)}else if(bufN>48000){buf=[];bufN=0}};
+mic={st,n,src};$('ask').classList.add('on')}catch(e){console.log('Early microphone:',e.name)}}
+function shutEar(){if(!mic)return;mic.n.onaudioprocess=null;mic.src.disconnect();mic.n.disconnect();mic.st.getTracks().forEach(t=>t.stop());mic=null}
+function answer(){if(asked||left)return;asked=true;shutEar();$('ask').classList.remove('on');if(view)view.pulse(2.4);$('seed').style.opacity=0;tone(880,880,0,.5,.07);tone(1318,1318,.07,.8,.07);let wait=600;if(line){const s=A.createBufferSource(),v=A.createGain();s.buffer=line;v.gain.value=1.1;s.connect(v);v.connect(A.destination);s.start(A.currentTime+.28);wait=280+line.duration*1000;out.gain.setTargetAtTime(.35,A.currentTime,.1);out.gain.setTargetAtTime(.75,A.currentTime+wait/1000,.4)}busyTill=performance.now()+wait+300;}
+// The next page starts exactly where this one ends: the finished cube, glowing low, in the dark
+function leave(ms,intro){setTimeout(()=>{if(GO)location.replace(GO+(intro?'&intro='+intro:'&skip=1'));else document.title='BOOT DONE'},ms)}
+function skip(){if(left||!brainOk)return;left=true;hum.end();shutEar();$('veil').style.opacity=1;leave(500,0)}
+addEventListener('keydown',skip);addEventListener('pointerdown',skip);setInterval(look,250);look();if(!demo)setTimeout(openEar,1200);
+</script></body></html>

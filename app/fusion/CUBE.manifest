@@ -1,0 +1,11 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "addin",
+  "id": "4e9b2f1c-6a35-4c0e-9a57-c0be00000001",
+  "author": "CUBE",
+  "description": { "": "Builds the parts that CUBE designs, inside Fusion." },
+  "version": "2.0.0",
+  "runOnStartup": true,
+  "supportedOS": "windows",
+  "editEnabled": true
+}
